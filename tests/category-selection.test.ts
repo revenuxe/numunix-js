@@ -6,6 +6,6 @@ describe("persistent repair selection", () => {
     expect(selectedHomepage(selectedRepairCategory("appliances"))).toBe("/appliances");
   });
   test("explicit Electronics selection restores the Electronics destination", () => {
-    expect(selectedHomepage(selectedRepairCategory("electronics"))).toBe("/");
+    expect(selectedHomepage(selectedRepairCategory("electronics"))).toBe("/electronics");
   });
 });

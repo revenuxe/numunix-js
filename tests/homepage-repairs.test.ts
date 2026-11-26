@@ -30,7 +30,7 @@ describe("homepage repair category rules", () => {
     expect(kinds).not.toContain("laptop");
   });
   test("category homepages have separate self-referencing addresses", () => {
-    expect(REPAIR_HOME_PATHS.electronics).toBe("/");
+    expect(REPAIR_HOME_PATHS.electronics).toBe("/electronics");
     expect(REPAIR_HOME_PATHS.appliances).toBe("/appliances");
     for (const category of ["electronics", "appliances"] as const) {
       const head = repairHomepageHead(category);

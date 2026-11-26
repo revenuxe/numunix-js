@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Header from "@/components/numunix/Header";
 import Hero from "@/components/numunix/Hero";
 import LogoMarquee from "@/components/numunix/LogoMarquee";
@@ -38,6 +39,21 @@ function HomepageContent({ category }: { category: RepairCategory }) {
       <Header />
       <main>
         <Hero
+          breadcrumb={
+            <nav aria-label="Breadcrumb" className="text-sm text-navytext">
+              <ol className="flex flex-wrap gap-2">
+                <li>
+                  <Link href="/" className="text-primary underline underline-offset-4">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page">
+                  {category === "electronics" ? "Electronics repair" : "Home appliance repair"}
+                </li>
+              </ol>
+            </nav>
+          }
           headline={content.headline}
           accent={content.accent}
           intro={content.intro}
@@ -54,7 +70,7 @@ function HomepageContent({ category }: { category: RepairCategory }) {
                 : "Looking for electronics repair?"}
             </p>
             <a
-              href={category === "electronics" ? "/appliances" : "/"}
+              href={category === "electronics" ? "/appliances" : "/electronics"}
               className="text-sm text-primary underline underline-offset-4"
             >
               {category === "electronics"

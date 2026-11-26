@@ -1,7 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useCategorySelection } from "./category";
-import { selectedHomepage } from "@/content/category-selection";
+
 import Link from "next/link";
 import Image from "next/image";
 
@@ -12,10 +11,9 @@ export function BrandLogo({
   className?: string;
   variant?: "full" | "header";
 }) {
-  const selection = useCategorySelection();
   return (
     <Link
-      href={selectedHomepage(selection?.category ?? "electronics")}
+      href="/"
       aria-label="Numunix home"
       className={cn("inline-flex shrink-0 items-center", className)}
     >

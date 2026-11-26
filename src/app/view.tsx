@@ -1,13 +1,8 @@
-import { RepairHomepage } from "@/components/numunix/RepairHomepage";
-import { repairHomepageHead } from "@/content/repair-homepage-meta";
-type ViewProps = {
-  loaderData: undefined;
+import { CombinedRepairHomepage } from "@/components/numunix/CombinedRepairHomepage";
+export default function PageView(_props: {
   params: Record<string, never>;
+  loaderData: undefined;
   search: Record<string, string | undefined>;
-};
-function ElectronicsHomepage({ loaderData, params, search }: ViewProps) {
-  return <RepairHomepage category="electronics" />;
-}
-export default function PageView(props: ViewProps) {
-  return <ElectronicsHomepage {...props} />;
+}) {
+  return <CombinedRepairHomepage />;
 }

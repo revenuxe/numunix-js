@@ -17,6 +17,7 @@ import { WASHER_TYPE_PAGES, washerTypeHref } from "./washer-type-pages";
 // Fail the build when a listed brand lacks curated editorial coverage.
 export const PUBLIC_PATHS: string[] = [
   "/",
+  "/electronics",
   "/appliances",
   "/services",
   "/contact",

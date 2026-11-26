@@ -21,7 +21,9 @@ export function ContactForm({
   initialDescription = "",
   initialService = "",
   brandSelection,
+  allCategories = false,
 }: {
+  allCategories?: boolean;
   initialDescription?: string;
   initialService?: string;
   brandSelection?: { brand: string } | undefined;
@@ -30,7 +32,7 @@ export function ContactForm({
   const router = useRouter();
   const ctx = useCategory();
   const baseOptions = REPAIR_PAGES.filter(
-    (item) => item.category === (ctx?.category ?? "electronics"),
+    (item) => allCategories || item.category === (ctx?.category ?? "electronics"),
   );
   const serviceOptions =
     initialService && !baseOptions.some((item) => item.name === initialService)

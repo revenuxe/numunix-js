@@ -18,4 +18,4 @@ export async function loadPage(context: Context) {
 export const pageHead = (_context: {
   params: Record<string, never>;
   loaderData: Awaited<ReturnType<typeof loadPage>>;
-}) => repairHomepageHead("electronics");
+}) => repairHomepageHead("all");

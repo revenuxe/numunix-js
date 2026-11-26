@@ -25,7 +25,7 @@ export function Header({ callback }: { callback?: ComponentProps<typeof HeroCall
   const [hidden, setHidden] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  const isHomepage = pathname === "/" || pathname === "/appliances";
+  const isHomepage = pathname === "/" || pathname === "/electronics" || pathname === "/appliances";
   const headerAction = isHomepage && categoryContext ? <CategoryToggle /> : <Button asChild size="sm" className="h-8 gap-2 px-3 font-mono text-[10px] tracking-normal shadow-none sm:h-9"><a href={CONTACT.phoneHref}><Phone className="size-3.5" />CALL NOW</a></Button>;
 
   useEffect(() => {

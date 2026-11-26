@@ -82,8 +82,11 @@ test("homepage subjects remain stable with a saved category and business schema 
 }) => {
   await page.addInitScript(() => localStorage.setItem("numunix-repair-category", "appliances"));
   await page.goto("/");
+  await expect(page.locator("h1")).toHaveAccessibleName("Electronics & Appliances Repair in Bangalore");
+  await expect(page.locator('#contact-service option').filter({ hasText: /Washing Machine/ })).toHaveCount(1);
+  await page.goto("/electronics");
   await expect(page.locator("h1")).toHaveAccessibleName("Electronics Repair in Bangalore");
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/electronics$/);
   await page.goto("/appliances");
   await expect(page.locator("h1")).toHaveAccessibleName("Appliance Repairs in Bangalore");
   await page.goto("/contact");
@@ -132,4 +135,58 @@ test("repair integration events omit personal data and never count a form start 
     expect(Object.keys(event).sort()).toEqual(
       event.service ? ["category", "name", "page_path", "service"] : ["name", "page_path"],
     );
+});
+
+test("repair landing pages have distinct SEO and header destinations", async ({ page, request }) => {
+  for (const [path, title] of [
+    ["/", "Electronics & Appliance Repair in Bangalore | Numunix"],
+    ["/electronics", "Electronics Repair in Bangalore | Numunix"],
+    ["/appliances", "Home Appliance Repair in Bangalore | Numunix"],
+  ]) {
+    const response = await request.get(path!);
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain(`<title>${title!.replaceAll("&", "&amp;")}</title>`);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
+    expect(new URL(canonical![1]!).pathname).toBe(path);
+  }
+  const sitemap = await request.get("/sitemap.xml");
+  expect(await sitemap.text()).toContain("https://www.numunix.com/electronics</loc>");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Repair category" }).filter({ visible: true }).click();
+  await page.getByRole("menuitem", { name: "ELECTRONICS" }).click();
+  await expect(page).toHaveURL(/\/electronics$/);
+  await page.getByRole("button", { name: "Repair category" }).filter({ visible: true }).click();
+  await page.getByRole("menuitem", { name: "APPLIANCES" }).click();
+  await expect(page).toHaveURL(/\/appliances$/);
+  await page.getByRole("link", { name: "Numunix home" }).first().click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("combined homepage shows illustrated service pairs on mobile and matching FAQs", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  for (const category of ["electronics", "appliances"]) {
+    const grid = page.locator(`[data-service-grid="${category}"]`);
+    await expect(grid.locator("[data-service-card]")).toHaveCount(8);
+    const first = await grid.locator("[data-service-card]").nth(0).boundingBox();
+    const second = await grid.locator("[data-service-card]").nth(1).boundingBox();
+    expect(Math.abs(first!.y - second!.y)).toBeLessThan(2);
+    expect(second!.x).toBeGreaterThan(first!.x + first!.width);
+    await expect(grid.locator("img")).toHaveCount(8);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(page.locator("#how-we-work article")).toHaveCount(4);
+  await page.locator("#repair-faqs summary").first().click();
+  await expect(page.locator("#repair-faqs details").first()).toHaveAttribute("open", "");
+  const questions = await page.locator("#repair-faqs summary").allTextContents();
+  const schemaQuestions = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts => scripts.flatMap(script => {
+    const data = JSON.parse(script.textContent || "{}");
+    return (data["@graph"] || []).flatMap((node: any) => (node.mainEntity || []).filter((entity: any) => entity["@type"] === "FAQPage").flatMap((entity: any) => entity.mainEntity.map((question: any) => question.name)));
+  }));
+  expect(schemaQuestions).toEqual(questions);
+  await page.locator("[data-service-grid=electronics]").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "test-results/combined-homepage-mobile.png", fullPage: true });
+  await page.setViewportSize({ width: 320, height: 740 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

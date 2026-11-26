@@ -18,7 +18,7 @@ export function Footer() {
     ["INFORMATION", ["Repair Aftercare", "Privacy Policy", "Terms"]],
   ];
   const repairLink = (label: string) => {
-    if (label === "Electronics") return "/";
+    if (label === "Electronics") return "/electronics";
     if (label === "Appliances") return "/appliances";
     const service = REPAIR_PAGES.find(item => item.category === category && item.name === label);
     return service ? repairPageHref(service) : FEATURE_LINKS[label] ?? "#enquiry";
