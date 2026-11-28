@@ -44,6 +44,7 @@ export function CombinedRepairHomepage() {
       <Header />
       <main>
         <Hero
+          repairImage
           headline="Electronics & Appliances"
           accent="Repair in Bangalore"
           intro="From phones and laptops to washing machines, ACs and refrigerators, find the right repair service. Start with a fault assessment, review the estimate and approve work before repairs begin."
