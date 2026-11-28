@@ -14,6 +14,7 @@ type HeroProps = {
   secondaryIcon?: ReactNode;
   eyebrow?: string;
   breadcrumb?: ReactNode;
+  repairImage?: boolean;
 };
 
 export function Hero({
@@ -27,6 +28,7 @@ export function Hero({
   secondaryIcon,
   eyebrow,
   breadcrumb,
+  repairImage = false,
 }: HeroProps = {}) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const words = headline.trim().split(/\s+/);
@@ -92,10 +94,16 @@ export function Hero({
         <div className="shell absolute inset-x-0 top-52 z-10 lg:top-44">{breadcrumb}</div>
       )}
 
-      <div className={`shell relative flex min-h-[calc(88svh+48px)] flex-col justify-end pb-6 lg:min-h-[100vh] lg:pb-24 ${breadcrumb ? "pt-64 lg:pt-56" : "pt-52 lg:pt-48"}`}>
+      <div
+        className={`shell relative flex min-h-[calc(88svh+48px)] flex-col justify-end pb-6 lg:min-h-[100vh] lg:pb-24 ${breadcrumb ? "pt-64 lg:pt-56" : "pt-52 lg:pt-48"}`}
+      >
         <div className="grid min-w-0 items-end gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-20">
           <Reveal className="min-w-0">
-            {eyebrow && <Label tone="light" className="mb-7">{eyebrow}</Label>}
+            {eyebrow && (
+              <Label tone="light" className="mb-7">
+                {eyebrow}
+              </Label>
+            )}
             <noscript>
               <style>{`.hero-heading { visibility: visible !important; font-size: clamp(12px, 3.5vw, 48px) !important; } .hero-heading > span { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }`}</style>
             </noscript>
@@ -119,6 +127,16 @@ export function Hero({
 
           <Reveal delay={120}>
             <div className="lg:pb-3">
+              {repairImage && (
+                <img
+                  src="/images/numunix-repair-preview.webp"
+                  width={1200}
+                  height={1200}
+                  alt="Illustration of a laptop, phone, washing machine and refrigerator for Numunix repair services"
+                  fetchPriority="high"
+                  className="mb-6 aspect-square w-full max-w-[320px] rounded-3xl object-cover"
+                />
+              )}
               <p className="max-w-[40ch] text-[17px] leading-relaxed text-foreground/70 lg:text-[18px]">
                 {intro}
               </p>

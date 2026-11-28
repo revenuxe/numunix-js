@@ -92,6 +92,8 @@ export function repairPageHead({
   breadcrumbs = [],
   entities = [],
   about = [],
+  image,
+  socialImage = image,
 }: {
   title: string;
   description: string;
@@ -100,6 +102,8 @@ export function repairPageHead({
   breadcrumbs?: Breadcrumb[];
   entities?: SchemaNode[];
   about?: SchemaNode[];
+  image?: { path: string; width: number; height: number; alt: string };
+  socialImage?: { path: string; width: number; height: number; alt: string };
 }) {
   const url = `${SITE_URL}${path}`;
   const trail = [{ name: "Numunix Repairs", path: "/" }, ...breadcrumbs];
@@ -107,6 +111,16 @@ export function repairPageHead({
     meta: [
       { title },
       { name: "description", content: description },
+      ...(socialImage
+        ? [
+            { property: "og:image", content: `${SITE_URL}${socialImage.path}` },
+            { property: "og:image:width", content: String(socialImage.width) },
+            { property: "og:image:height", content: String(socialImage.height) },
+            { property: "og:image:alt", content: socialImage.alt },
+            { name: "twitter:image", content: `${SITE_URL}${socialImage.path}` },
+            { name: "robots", content: "index, follow, max-image-preview:large" },
+          ]
+        : []),
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
@@ -132,6 +146,18 @@ export function repairPageHead({
               inLanguage: "en-IN",
               isPartOf: { "@id": REPAIR_WEBSITE_ID },
               publisher: { "@id": REPAIR_ORGANIZATION_ID },
+              ...(image
+                ? {
+                    primaryImageOfPage: {
+                      "@type": "ImageObject",
+                      url: `${SITE_URL}${image.path}`,
+                      contentUrl: `${SITE_URL}${image.path}`,
+                      width: image.width,
+                      height: image.height,
+                      caption: image.alt,
+                    },
+                  }
+                : {}),
               ...(entities.length ? { mainEntity: entities } : {}),
               ...(about.length ? { about } : {}),
               ...(breadcrumbs.length ? { breadcrumb: { "@id": `${url}#breadcrumbs` } } : {}),

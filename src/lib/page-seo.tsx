@@ -24,10 +24,10 @@ export function toMetadata(head: Head): Metadata {
       siteName: "Numunix",
       images: [
         {
-          url: "/social-preview.png",
-          width: 1200,
-          height: 630,
-          alt: "Numunix electronics and appliance repair in Bangalore",
+          url: value("og:image") ?? "/images/homepage-hero-og.webp",
+          width: Number(value("og:image:width") ?? 1200),
+          height: Number(value("og:image:height") ?? 630),
+          alt: value("og:image:alt") ?? "Numunix electronics and appliance repair in Bangalore",
         },
       ],
       ...(value("article:published_time")
@@ -40,7 +40,7 @@ export function toMetadata(head: Head): Metadata {
       card: "summary_large_image",
       title: value("twitter:title") ?? title ?? "Numunix",
       description: value("twitter:description") ?? value("description") ?? "",
-      images: ["/social-preview.png"],
+      images: [value("twitter:image") ?? value("og:image") ?? "/images/homepage-hero-og.webp"],
     },
   };
 }

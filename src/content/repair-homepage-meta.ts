@@ -35,6 +35,22 @@ export function repairHomepageHead(category: RepairCategory | "all") {
     description,
     path: category === "all" ? "/" : REPAIR_HOME_PATHS[category],
     type: "CollectionPage",
+    ...(category === "all"
+      ? {
+          image: {
+            path: "/images/numunix-repair-preview.webp",
+            width: 1200,
+            height: 1200,
+            alt: "Illustration of a laptop, phone, washing machine and refrigerator for Numunix repair services",
+          },
+          socialImage: {
+            path: "/images/homepage-hero-og.webp",
+            width: 1200,
+            height: 630,
+            alt: "Numunix homepage hero — Electronics & Appliances Repair in Bangalore",
+          },
+        }
+      : {}),
     breadcrumbs:
       category === "all"
         ? []
