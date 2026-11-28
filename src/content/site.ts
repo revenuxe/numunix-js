@@ -12,10 +12,10 @@ export const CONTACT = {
   emailHref: `mailto:${CONTACT_EMAIL}`,
   whatsappHref: `https://wa.me/919886285028?text=${encodeURIComponent("Hi Numunix, I would like to request a repair.\n\nModel:\nIssue:\nLocation:")}`,
   hours: "Mon – Sat · 9:00 AM – 8:00 PM IST",
-  address: "Shop No 1, 1st Floor, 10/1, 10th Cross, LR Bande C L Ramaiah Layout, RT Nagar Post, Bengaluru, Karnataka 560032",
+  address: "575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara, Bengaluru, Karnataka 560043",
   addressLocality: "Bengaluru",
   addressRegion: "Karnataka",
-  postalCode: "560032",
+  postalCode: "560043",
   addressCountry: "IN",
 };
 
