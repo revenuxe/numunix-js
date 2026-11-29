@@ -17,7 +17,7 @@ import Footer from "./Footer";
 import LogoMarquee from "./LogoMarquee";
 import { ContactForm } from "./ContactForm";
 import { RepairCategoryCard } from "./RepairCategoryCard";
-import { Heading, Label } from "./primitives";
+import { Btn, Heading, Label } from "./primitives";
 import { HOMEPAGE_REPAIR, type RepairCategory } from "@/content/homepage-repairs";
 import { REPAIR_PAGES } from "@/content/repair-services";
 import { REPAIR_HOME_PATHS } from "@/content/category-selection";
@@ -53,6 +53,34 @@ export function CombinedRepairHomepage() {
           secondaryHref="#repair-categories"
         />
         <LogoMarquee />
+        <section
+          aria-labelledby="repair-guarantee-title"
+          className="border-b border-border bg-white py-8 sm:py-10"
+        >
+          <div className="shell sm:flex sm:items-center sm:justify-between sm:gap-8">
+            <div>
+              <Label tone="light" className="mb-3">
+                OUR REPAIR PROMISE
+              </Label>
+              <h2
+                id="repair-guarantee-title"
+                className="text-[28px] font-light leading-[1.12] tracking-normal text-foreground sm:text-4xl"
+              >
+                6 months of <span className="text-electric">peace of mind.</span>
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-foreground/70">
+                Free repair guarantee with your service.
+              </p>
+            </div>
+            <Btn
+              as="a"
+              href="#enquiry"
+              className="mt-5 min-h-12 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:mt-0"
+            >
+              CLAIM NOW
+            </Btn>
+          </div>
+        </section>
         <section className="border-y border-border bg-white py-6">
           <div className="shell grid grid-cols-2 gap-5 lg:grid-cols-4">
             {[
