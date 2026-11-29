@@ -264,7 +264,7 @@ export function RepairServicePage({
           </section>
           {isWasher && <WashingMachineCTA final subject={service.name.toLowerCase()} />}
           {isMobile && <MobileRepairCTA final />}
-          <section id="enquiry" className="section-pad scroll-mt-24 bg-paper">
+          <section className="section-pad scroll-mt-24 bg-paper">
             <div className="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
               <div>
                 <Label tone="light">REQUEST AN ASSESSMENT</Label>

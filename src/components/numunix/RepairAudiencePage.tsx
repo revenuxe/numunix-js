@@ -110,7 +110,7 @@ export function RepairAudiencePage({ slug }: { slug: string }) {
           ))}
         </ul>
       </Section>
-      <section id="enquiry" className="section-pad scroll-mt-24 bg-mist">
+      <section className="section-pad bg-mist">
         <div className="shell grid gap-12 lg:grid-cols-2">
           <SectionHead
             label="REQUEST AN ASSESSMENT"

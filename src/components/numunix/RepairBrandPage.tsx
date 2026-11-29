@@ -576,7 +576,7 @@ export function RepairBrandPage({
             </div>
           </div>
         </section>
-        <section id="enquiry" className="section-pad scroll-mt-24 bg-paper">
+        <section className="section-pad bg-paper">
           <div className="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
               <Label tone="light">

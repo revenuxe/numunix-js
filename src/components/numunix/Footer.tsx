@@ -5,6 +5,7 @@ import { CONTACT } from "@/content/site";
 import { REPAIR_PAGES, repairPageHref } from "@/content/repair-services";
 import { useCategory, useCategorySelection } from "./category";
 import { REPAIR_SERVICES, HOMEPAGE_REPAIR } from "@/content/homepage-repairs";
+import { WhyChooseNumunix } from "./WhyChooseNumunix";
 
 const FEATURE_LINKS: Record<string,string> = {"Fault Assessment":"/repair-assessment","Repair Process":"/repair-process","Diagnostics & Tools":"/repair-diagnostics","Contact":"/contact","Repair Aftercare":"/repair-aftercare","Privacy Policy":"/privacy","Terms":"/terms","Device & Data Care":"/repair-safety","Repair Guides":"/repair-guides","Repair Estimates":"/repair-process/repair-estimate","Function Testing":"/repair-process/function-testing","Maintenance Visits":"/repair-aftercare"};
 
@@ -25,6 +26,7 @@ export function Footer() {
   };
   return (
     <>
+    <WhyChooseNumunix />
     <aside aria-label="Independent service provider disclaimer" className="border-t border-border bg-paper py-6 sm:py-8">
       <div className="shell flex items-start gap-3 sm:gap-4">
         <Info size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />

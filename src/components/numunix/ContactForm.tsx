@@ -103,6 +103,7 @@ export function ContactForm({
 
   return (
     <form
+      id="enquiry"
       method="post"
       onSubmit={handleSubmit}
       onFocusCapture={() => {
@@ -115,7 +116,7 @@ export function ContactForm({
       onChange={() => {
         if (status !== "pending") setStatus("idle");
       }}
-      className="rounded-[24px] border border-[#dbe5f2] bg-white p-5 shadow-[0_24px_70px_-45px_rgba(16,42,99,0.25)] sm:p-8"
+      className="scroll-mt-56 rounded-[24px] border border-[#dbe5f2] bg-white p-5 shadow-[0_24px_70px_-45px_rgba(16,42,99,0.25)] sm:p-8"
     >
       <h2 className="text-2xl font-medium tracking-tight text-[#102a63]">
         Tell us what needs repairing.

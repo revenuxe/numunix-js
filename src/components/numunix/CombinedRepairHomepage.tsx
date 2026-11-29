@@ -366,7 +366,7 @@ export function CombinedRepairHomepage() {
             </div>
           </div>
         </section>
-        <section id="enquiry" className="section-pad scroll-mt-24 bg-paper">
+        <section className="section-pad scroll-mt-24 bg-paper">
           <div className="shell grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>
               <Label tone="light">BOOK A REPAIR ASSESSMENT</Label>
@@ -379,7 +379,7 @@ export function CombinedRepairHomepage() {
                 charges before you agree to the next step.
               </p>
               <p className="mt-5 text-base leading-relaxed text-mutedtext">
-                Not sure which service fits? Choose �Not sure yet� in the form and describe what is
+                Not sure which service fits? Choose "Not sure yet" in the form and describe what is
                 happening.
               </p>
             </div>
